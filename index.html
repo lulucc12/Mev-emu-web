@@ -1,0 +1,787 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="description" content="MEV EMU — Trình quản lý tạo điện thoại Android trên PC. Có cơ chế chống phát hiện máy ảo, proxy riêng từng máy, GPS tùy chỉnh và thao tác hàng loạt." />
+<link rel="icon" href="data:," />
+<title>MEV EMU — Trình quản lý tạo điện thoại Android trên PC</title>
+
+<script>
+  /* ============================================================
+     LINK TẢI VỀ — THAY TẠI ĐÂY
+     Dán link Google Drive thật của file cài đặt MEV EMU vào
+     hằng số DOWNLOAD_URL bên dưới. Mọi nút "Tải về" trên trang
+     sẽ tự trỏ tới link này.
+     ============================================================ */
+  const DOWNLOAD_URL = "https://drive.google.com/file/d/THAY_LINK_DRIVE_TAI_DAY/view";
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+<style>
+  :root{
+    --bg:#040b1c;
+    --bg-2:#07142e;
+    --panel:#0a1a3a;
+    --panel-2:#0d2149;
+    --line:rgba(96,165,250,.18);
+    --line-strong:rgba(96,165,250,.34);
+    --ink:#eaf2ff;
+    --muted:#9db4d8;
+    --muted-2:#728cb3;
+    --cyan:#22d3ee;
+    --blue:#3b82f6;
+    --blue-deep:#1d4ed8;
+    --mint:#34d399;
+    --amber:#fbbf24;
+    --radius:18px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;
+    background:
+      radial-gradient(1100px 560px at 85% -120px, rgba(37,99,235,.34), transparent 62%),
+      radial-gradient(900px 520px at -10% 22%, rgba(34,211,238,.13), transparent 60%),
+      linear-gradient(180deg,#050e24 0%, var(--bg) 46%, #03081a 100%);
+    color:var(--ink);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+  }
+  a{color:inherit}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+
+  /* ---------- Thanh điều hướng ---------- */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(4,11,28,.82);
+    backdrop-filter:blur(14px);
+    -webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex;align-items:center;gap:26px;min-height:66px}
+  .logo{display:flex;align-items:center;gap:12px;text-decoration:none;flex:none;max-width:100%;min-width:0}
+  .logo-text{min-width:0}
+  .logo-text span{display:block;overflow-wrap:break-word}
+  footer .logo{flex:1 1 260px}
+  .logo-mark{
+    width:42px;height:42px;border-radius:12px;flex:none;
+    background:linear-gradient(145deg,#2563eb,#06b6d4);
+    display:grid;place-items:center;
+    box-shadow:0 8px 22px rgba(37,99,235,.45), inset 0 1px 0 rgba(255,255,255,.35);
+  }
+  .logo-mark svg{width:24px;height:24px}
+  .logo-text{line-height:1.12}
+  .logo-text b{font-size:19px;font-weight:900;letter-spacing:.06em;display:block}
+  .logo-text b em{font-style:normal;color:var(--cyan)}
+  .logo-text span{font-size:10.5px;color:var(--muted);letter-spacing:.14em;text-transform:uppercase}
+  .nav-links{display:flex;gap:4px;margin-left:auto}
+  .nav-links a{
+    text-decoration:none;color:var(--muted);font-size:14.5px;font-weight:600;
+    padding:10px 14px;border-radius:10px;min-height:40px;display:inline-flex;align-items:center;
+  }
+  .nav-links a:hover{color:var(--ink);background:rgba(59,130,246,.12)}
+
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    text-decoration:none;font-weight:800;border-radius:14px;cursor:pointer;
+    min-height:52px;padding:13px 28px;font-size:16px;border:1px solid transparent;
+    transition:transform .15s ease, box-shadow .15s ease, background .15s ease;
+  }
+  .btn svg{width:20px;height:20px;flex:none}
+  .btn-download{
+    background:linear-gradient(135deg,#2563eb,#0891b2);
+    color:#fff;
+    box-shadow:0 12px 30px rgba(37,99,235,.42), inset 0 1px 0 rgba(255,255,255,.3);
+  }
+  .btn-download:hover{transform:translateY(-2px);box-shadow:0 16px 36px rgba(37,99,235,.52), inset 0 1px 0 rgba(255,255,255,.3)}
+  .btn-ghost{
+    background:rgba(13,33,73,.55);color:var(--ink);border-color:var(--line-strong);
+  }
+  .btn-ghost:hover{background:rgba(29,78,216,.28)}
+  .btn-nav{min-height:44px;padding:9px 20px;font-size:14.5px;border-radius:12px;flex:none}
+
+  /* ---------- Phần mở đầu ---------- */
+  .hero{padding:64px 0 10px;text-align:center}
+  .hero-badge{
+    display:inline-flex;align-items:center;gap:9px;
+    border:1px solid var(--line-strong);background:rgba(13,33,73,.6);
+    color:#bcd6ff;font-size:13px;font-weight:700;letter-spacing:.05em;
+    padding:8px 16px;border-radius:999px;
+  }
+  .hero-badge .dot{width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 4px rgba(52,211,153,.18)}
+  .hero h1{
+    margin:26px auto 0;max-width:880px;
+    font-size:clamp(34px,5.6vw,60px);line-height:1.16;font-weight:900;letter-spacing:-.01em;
+  }
+  .hero h1 .grad{
+    background:linear-gradient(92deg,#60a5fa,#22d3ee 70%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .shield-line{
+    margin:26px auto 0;max-width:640px;
+    display:flex;align-items:center;justify-content:center;gap:13px;
+    background:linear-gradient(135deg,rgba(6,78,59,.55),rgba(8,47,73,.65));
+    border:1px solid rgba(52,211,153,.45);
+    border-radius:16px;padding:15px 22px;
+    font-size:clamp(17px,2.6vw,21px);font-weight:800;color:#a7f3d0;
+    box-shadow:0 14px 34px rgba(4,47,46,.4);
+  }
+  .shield-line svg{width:27px;height:27px;flex:none;color:var(--mint)}
+  .hero-sub{
+    margin:24px auto 0;max-width:720px;color:var(--muted);
+    font-size:clamp(15.5px,2.2vw,18px);
+  }
+  .hero-cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:34px}
+  .hero-cta .btn-download{min-height:60px;padding:16px 38px;font-size:17.5px;border-radius:16px}
+  .hero-cta .btn-ghost{min-height:60px;padding:16px 30px;font-size:16px;border-radius:16px}
+  .hero-note{margin-top:16px;color:var(--muted-2);font-size:13.5px}
+  .hero-note b{color:var(--muted);font-weight:700}
+
+  /* ---------- Minh họa bảng điều khiển (dựng bằng CSS) ---------- */
+  .dash-section{padding:52px 0 8px}
+  .dash{
+    position:relative;border-radius:22px;overflow:hidden;
+    border:1px solid var(--line-strong);
+    background:linear-gradient(160deg,#0a1c40,#060f27 70%);
+    box-shadow:0 40px 90px rgba(0,0,0,.55), 0 0 0 1px rgba(34,211,238,.06), 0 24px 60px rgba(29,78,216,.22);
+    text-align:left;
+  }
+  .dash-bar{
+    display:flex;align-items:center;gap:8px;padding:13px 18px;
+    background:rgba(7,20,46,.9);border-bottom:1px solid var(--line);
+  }
+  .dash-bar .wdot{width:11px;height:11px;border-radius:50%}
+  .dash-bar .wdot:nth-child(1){background:#f87171}
+  .dash-bar .wdot:nth-child(2){background:#fbbf24}
+  .dash-bar .wdot:nth-child(3){background:#34d399}
+  .dash-bar .dash-title{margin-left:12px;font-size:13px;font-weight:700;color:var(--muted);letter-spacing:.04em}
+  .dash-bar .dash-title b{color:var(--ink)}
+  .dash-body{display:grid;grid-template-columns:196px 1fr;min-height:460px}
+
+  .dash-side{
+    border-right:1px solid var(--line);padding:20px 14px;
+    background:rgba(5,14,34,.55);display:flex;flex-direction:column;gap:4px;
+  }
+  .side-logo{display:flex;align-items:center;gap:10px;padding:2px 8px 16px}
+  .side-logo .logo-mark{width:34px;height:34px;border-radius:10px}
+  .side-logo .logo-mark svg{width:19px;height:19px}
+  .side-logo b{font-size:15px;font-weight:900;letter-spacing:.05em}
+  .side-logo b em{font-style:normal;color:var(--cyan)}
+  .side-item{
+    display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:11px;
+    color:var(--muted);font-size:13.5px;font-weight:600;
+  }
+  .side-item svg{width:17px;height:17px;flex:none}
+  .side-item.active{background:linear-gradient(135deg,rgba(37,99,235,.85),rgba(8,145,178,.7));color:#fff}
+  .side-foot{
+    margin-top:auto;border:1px solid var(--line);border-radius:13px;padding:12px;
+    background:rgba(13,33,73,.5);font-size:12px;color:var(--muted);
+  }
+  .side-foot b{color:#a7f3d0;display:flex;align-items:center;gap:7px;font-size:12.5px}
+  .side-foot b::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--mint)}
+
+  .dash-main{padding:22px 24px 24px;min-width:0}
+  .dash-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .dash-head h3{margin:0;font-size:19px;font-weight:800}
+  .dash-head p{margin:2px 0 0;color:var(--muted-2);font-size:12.5px}
+  .dash-new{
+    margin-left:auto;display:inline-flex;align-items:center;gap:8px;
+    background:linear-gradient(135deg,#2563eb,#0891b2);color:#fff;
+    font-size:13px;font-weight:800;padding:10px 16px;border-radius:11px;
+  }
+  .dash-new svg{width:15px;height:15px}
+
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-top:20px}
+  .stat{
+    border:1px solid var(--line);border-radius:15px;padding:15px 16px;
+    background:linear-gradient(160deg,rgba(21,47,99,.75),rgba(10,26,58,.6));
+  }
+  .stat .s-label{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:12px;font-weight:700;letter-spacing:.03em}
+  .stat .s-label svg{width:15px;height:15px}
+  .stat .s-num{font-size:27px;font-weight:900;line-height:1.25;margin-top:4px}
+  .stat .s-sub{font-size:11.5px;color:var(--muted-2)}
+  .stat.c-cyan .s-label svg{color:var(--cyan)}
+  .stat.c-mint .s-label svg{color:var(--mint)}
+  .stat.c-amber .s-label svg{color:var(--amber)}
+  .stat.c-blue .s-label svg{color:#60a5fa}
+
+  .dash-grid{display:grid;grid-template-columns:1fr 248px;gap:16px;margin-top:16px;align-items:start}
+  .devices{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+  .device{
+    border:1px solid var(--line);border-radius:16px;padding:14px;
+    background:linear-gradient(165deg,rgba(17,40,86,.8),rgba(8,21,48,.75));
+  }
+  .device-top{display:flex;align-items:center;gap:9px}
+  .device-top b{font-size:14px;font-weight:800}
+  .pill{
+    margin-left:auto;font-size:10.5px;font-weight:800;letter-spacing:.02em;
+    padding:4px 10px;border-radius:999px;white-space:nowrap;
+  }
+  .pill.on{background:rgba(52,211,153,.16);color:#6ee7b7;border:1px solid rgba(52,211,153,.4)}
+  .pill.off{background:rgba(251,191,36,.12);color:#fcd34d;border:1px solid rgba(251,191,36,.35)}
+  .phone{
+    margin:13px auto 4px;width:92px;aspect-ratio:9/17.5;border-radius:15px;
+    border:2px solid rgba(147,197,253,.4);position:relative;overflow:hidden;
+    background:linear-gradient(170deg,#1e40af,#0e7490 55%,#164e63);
+    box-shadow:inset 0 0 0 3px rgba(3,10,26,.55), 0 12px 24px rgba(0,0,0,.4);
+  }
+  .phone::before{
+    content:"";position:absolute;top:6px;left:50%;transform:translateX(-50%);
+    width:26px;height:5px;border-radius:99px;background:rgba(3,10,26,.75);z-index:2;
+  }
+  .phone.p2{background:linear-gradient(170deg,#155e75,#1d4ed8 60%,#312e81)}
+  .phone.p3{background:linear-gradient(170deg,#334155,#1e293b 65%,#0f172a)}
+  .phone .clock{
+    position:absolute;top:20px;left:0;right:0;text-align:center;
+    font-size:15px;font-weight:800;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.4);
+  }
+  .phone .clock span{display:block;font-size:7.5px;font-weight:600;color:rgba(255,255,255,.85);letter-spacing:.06em}
+  .phone .apps{
+    position:absolute;left:9px;right:9px;bottom:12px;
+    display:grid;grid-template-columns:repeat(4,1fr);gap:6px;
+  }
+  .phone .apps i{aspect-ratio:1;border-radius:6px;display:block;opacity:.92}
+  .device-spec{
+    display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:11px;
+  }
+  .device-spec span{
+    font-size:10.5px;font-weight:700;color:#bcd6ff;
+    background:rgba(37,99,235,.18);border:1px solid rgba(96,165,250,.28);
+    padding:3px 8px;border-radius:7px;
+  }
+  .device-actions{display:flex;gap:8px;margin-top:12px}
+  .device-actions span{
+    flex:1;text-align:center;font-size:12px;font-weight:800;padding:8px 4px;border-radius:9px;
+  }
+  .da-on{background:rgba(52,211,153,.16);color:#6ee7b7;border:1px solid rgba(52,211,153,.4)}
+  .da-off{background:rgba(248,113,113,.13);color:#fca5a5;border:1px solid rgba(248,113,113,.35)}
+  .da-ghost{background:rgba(59,130,246,.13);color:#93c5fd;border:1px solid rgba(96,165,250,.3)}
+
+  .detail{
+    border:1px solid var(--line);border-radius:16px;padding:17px;
+    background:linear-gradient(165deg,rgba(17,40,86,.8),rgba(8,21,48,.75));
+  }
+  .detail h4{margin:0 0 4px;font-size:14.5px;font-weight:800;display:flex;align-items:center;gap:9px}
+  .detail h4 svg{width:17px;height:17px;color:var(--cyan)}
+  .detail .d-sub{color:var(--muted-2);font-size:11.5px;margin-bottom:13px}
+  .d-row{
+    display:flex;justify-content:space-between;gap:12px;padding:8px 0;
+    border-top:1px dashed rgba(96,165,250,.16);font-size:12.5px;
+  }
+  .d-row span{color:var(--muted)}
+  .d-row b{font-weight:700;text-align:right}
+  .d-row b.mint{color:#6ee7b7}
+  .dash-log{
+    margin-top:16px;border:1px solid var(--line);border-radius:14px;
+    background:rgba(3,9,24,.72);padding:13px 17px;
+    font-size:12.5px;color:var(--muted);
+    display:flex;flex-direction:column;gap:5px;
+  }
+  .dash-log b{color:#93c5fd;font-weight:700}
+  .dash-log .ok{color:#6ee7b7;font-weight:700}
+  .dash-caption{text-align:center;color:var(--muted-2);font-size:13px;margin-top:16px}
+
+  /* ---------- 12 tính năng ---------- */
+  section{padding:78px 0 6px}
+  .sec-head{max-width:720px;margin:0 auto;text-align:center}
+  .sec-head h2{margin:0;font-size:clamp(27px,4.4vw,40px);font-weight:900;line-height:1.25}
+  .sec-head h2 .grad{background:linear-gradient(92deg,#60a5fa,#22d3ee);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sec-head p{margin:15px 0 0;color:var(--muted);font-size:16px}
+  .features{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px;
+  }
+  .feature{
+    position:relative;border:1px solid var(--line);border-radius:var(--radius);
+    background:linear-gradient(165deg,rgba(15,36,79,.72),rgba(7,18,42,.72));
+    padding:24px 22px 22px;overflow:hidden;
+    transition:border-color .18s ease, transform .18s ease;
+  }
+  .feature:hover{border-color:var(--line-strong);transform:translateY(-3px)}
+  .feature .f-num{
+    position:absolute;top:12px;right:18px;
+    font-size:38px;font-weight:900;line-height:1;color:rgba(96,165,250,.16);
+  }
+  .feature .f-icon{
+    width:47px;height:47px;border-radius:13px;display:grid;place-items:center;
+    background:linear-gradient(145deg,rgba(37,99,235,.9),rgba(8,145,178,.85));
+    box-shadow:0 9px 20px rgba(37,99,235,.35), inset 0 1px 0 rgba(255,255,255,.3);
+    margin-bottom:16px;
+  }
+  .feature .f-icon svg{width:23px;height:23px;color:#fff}
+  .feature h3{margin:0;font-size:16.5px;font-weight:800;line-height:1.4;padding-right:34px}
+  .feature p{margin:9px 0 0;color:var(--muted);font-size:14px;line-height:1.65}
+
+  /* ---------- Cách vận hành ---------- */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px}
+  .step{
+    border:1px solid var(--line);border-radius:var(--radius);padding:26px 24px;
+    background:rgba(8,21,48,.55);position:relative;
+  }
+  .step .st-num{
+    width:36px;height:36px;border-radius:50%;display:grid;place-items:center;
+    border:2px solid var(--cyan);color:var(--cyan);font-weight:900;font-size:15px;
+    margin-bottom:15px;background:rgba(34,211,238,.08);
+  }
+  .step h3{margin:0;font-size:17px;font-weight:800}
+  .step p{margin:9px 0 0;color:var(--muted);font-size:14.5px}
+
+  /* ---------- Tải về ---------- */
+  .download-box{
+    margin-top:46px;border-radius:24px;padding:52px 34px;text-align:center;position:relative;overflow:hidden;
+    border:1px solid var(--line-strong);
+    background:
+      radial-gradient(620px 300px at 50% -90px, rgba(34,211,238,.24), transparent 65%),
+      linear-gradient(160deg,#0c2560,#071637 72%);
+    box-shadow:0 34px 80px rgba(0,0,0,.5);
+  }
+  .download-box .logo-mark{width:62px;height:62px;border-radius:17px;margin:0 auto 20px}
+  .download-box .logo-mark svg{width:34px;height:34px}
+  .download-box h2{margin:0;font-size:clamp(26px,4.4vw,38px);font-weight:900;line-height:1.28}
+  .download-box p{margin:15px auto 0;max-width:600px;color:var(--muted);font-size:16px}
+  .download-box .btn-download{min-height:64px;padding:17px 46px;font-size:18.5px;border-radius:17px;margin-top:30px}
+  .download-meta{
+    display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:24px;
+  }
+  .download-meta span{
+    font-size:13px;font-weight:700;color:#bcd6ff;
+    border:1px solid var(--line);background:rgba(7,20,46,.55);
+    padding:7px 14px;border-radius:999px;display:inline-flex;align-items:center;gap:8px;
+  }
+  .download-meta svg{width:15px;height:15px;color:var(--cyan)}
+  .download-note{margin-top:18px;font-size:13px;color:var(--muted-2)}
+
+  /* ---------- Chân trang ---------- */
+  footer{
+    margin-top:84px;border-top:1px solid var(--line);
+    background:rgba(3,8,22,.66);padding:38px 0 44px;
+  }
+  .foot{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+  .foot-contact{margin-left:auto;text-align:right}
+  .foot-contact .fc-label{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted-2);font-weight:700}
+  .foot-contact .fc-name{
+    display:flex;align-items:center;gap:10px;justify-content:flex-end;
+    font-size:18px;font-weight:800;margin-top:4px;
+  }
+  .foot-contact .fc-name svg{width:21px;height:21px;color:#60a5fa}
+  .foot-bottom{
+    margin-top:28px;padding-top:20px;border-top:1px solid rgba(96,165,250,.1);
+    display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between;
+    color:var(--muted-2);font-size:13px;
+  }
+
+  /* ---------- Điện thoại ---------- */
+  @media (max-width:980px){
+    .features{grid-template-columns:repeat(2,1fr)}
+    .dash-grid{grid-template-columns:1fr}
+    .detail{display:none}
+    .devices{grid-template-columns:repeat(3,1fr)}
+  }
+  @media (max-width:760px){
+    .nav-links{display:none}
+    .hero{padding-top:42px}
+    .dash-body{grid-template-columns:58px 1fr;min-height:0}
+    .dash-side{padding:16px 8px;align-items:center}
+    .side-logo b,.side-item span,.side-foot{display:none}
+    .side-item{padding:11px}
+    .dash-main{padding:18px 15px 18px}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .devices{grid-template-columns:1fr 1fr}
+    .device:last-child{display:none}
+    .steps{grid-template-columns:1fr}
+    section{padding-top:58px}
+    .download-box{padding:42px 22px}
+    .foot-contact{margin-left:0;text-align:left}
+    .foot-contact .fc-name{justify-content:flex-start}
+  }
+  @media (max-width:520px){
+    .features{grid-template-columns:1fr}
+    .hero-cta .btn{width:100%}
+    .shield-line{flex-direction:column;gap:8px;text-align:center}
+    .dash-new{display:none}
+    .phone{width:80px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .btn,.feature{transition:none}
+    .btn-download:hover,.feature:hover{transform:none}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#" aria-label="MEV EMU">
+      <span class="logo-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.4"/><path d="M10.6 5.2h2.8"/><circle cx="12" cy="18.2" r=".4" fill="#fff"/></svg>
+      </span>
+      <span class="logo-text"><b>MEV <em>EMU</em></b><span>Android trên PC</span></span>
+    </a>
+    <nav class="nav-links" aria-label="Điều hướng chính">
+      <a href="#bang-dieu-khien">Bảng điều khiển</a>
+      <a href="#tinh-nang">12 tính năng</a>
+      <a href="#van-hanh">Vận hành</a>
+    </nav>
+    <a class="btn btn-download btn-nav" data-download href="#" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6.5 10.5 5.5 5.5 5.5-5.5"/><path d="M4 20h16"/></svg>
+      Tải về
+    </a>
+  </div>
+</header>
+
+<main>
+  <!-- Mở đầu -->
+  <div class="wrap hero">
+    <span class="hero-badge"><span class="dot"></span>MEV EMU &middot; mev.ap.vn</span>
+    <h1>Trình quản lý tạo <span class="grad">điện thoại Android</span> trên PC</h1>
+
+    <div class="shield-line">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8 4.5 5.6v5.6c0 4.7 3.2 8 7.5 9.9 4.3-1.9 7.5-5.2 7.5-9.9V5.6Z"/><path d="m8.8 12 2.2 2.2 4.2-4.4"/></svg>
+      Có cơ chế chống phát hiện máy ảo
+    </div>
+
+    <p class="hero-sub">
+      Tạo và vận hành nhiều điện thoại Android ngay trên máy tính, quản lý tập trung
+      trên một bảng điều khiển duy nhất — mỗi máy một thông số, một proxy, một danh tính riêng.
+    </p>
+
+    <div class="hero-cta">
+      <a class="btn btn-download" data-download href="#" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6.5 10.5 5.5 5.5 5.5-5.5"/><path d="M4 20h16"/></svg>
+        Tải MEV EMU về
+      </a>
+      <a class="btn btn-ghost" href="#tinh-nang">Xem 12 tính năng</a>
+    </div>
+    <p class="hero-note">File cài đặt tải trực tiếp từ <b>Google Drive</b> &middot; Kích hoạt sử dụng bằng <b>key</b></p>
+  </div>
+
+  <!-- Minh họa bảng điều khiển -->
+  <div class="wrap dash-section" id="bang-dieu-khien">
+    <div class="dash" role="img" aria-label="Minh họa bảng điều khiển MEV EMU: danh sách máy ảo, trạng thái đang chạy, chi tiết cấu hình và nhật ký hệ thống">
+      <div class="dash-bar" aria-hidden="true">
+        <span class="wdot"></span><span class="wdot"></span><span class="wdot"></span>
+        <span class="dash-title"><b>MEV EMU</b> — Bảng điều khiển</span>
+      </div>
+      <div class="dash-body" aria-hidden="true">
+        <aside class="dash-side">
+          <div class="side-logo">
+            <span class="logo-mark">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round"><rect x="7" y="2.5" width="10" height="19" rx="2.4"/><path d="M10.6 5.2h2.8"/></svg>
+            </span>
+            <b>MEV <em>EMU</em></b>
+          </div>
+          <div class="side-item active">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.8"/></svg>
+            <span>Tổng quan</span>
+          </div>
+          <div class="side-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="7" y="2.5" width="10" height="19" rx="2.4"/><path d="M10.6 5.2h2.8"/></svg>
+            <span>Máy ảo</span>
+          </div>
+          <div class="side-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.7 3.9 5.7 3.9 9S14.6 18.3 12 21c-2.6-2.7-3.9-5.7-3.9-9S9.4 5.7 12 3Z"/></svg>
+            <span>Proxy</span>
+          </div>
+          <div class="side-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.5S5 15.8 5 10a7 7 0 1 1 14 0c0 5.8-7 11.5-7 11.5Z"/><circle cx="12" cy="10" r="2.6"/></svg>
+            <span>GPS</span>
+          </div>
+          <div class="side-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.2L9.4 3.8h5.2L16.3 6h1.2A2.5 2.5 0 0 1 20 8.5v8A2.5 2.5 0 0 1 17.5 19h-11A2.5 2.5 0 0 1 4 16.5Z"/><circle cx="12" cy="12.6" r="3.4"/></svg>
+            <span>Snapshot</span>
+          </div>
+          <div class="side-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 3.5h9L19 7.5v13H6Z"/><path d="M9 9h6M9 13h6M9 17h4"/></svg>
+            <span>Nhật ký</span>
+          </div>
+          <div class="side-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="14.5" r="4.5"/><path d="m11.2 11.3 8-8M16.5 6l3 3M13.8 8.7l2.4 2.4"/></svg>
+            <span>Key kích hoạt</span>
+          </div>
+          <div class="side-foot"><b>Key đang hoạt động</b>Quyền sử dụng theo key kích hoạt</div>
+        </aside>
+
+        <div class="dash-main">
+          <div class="dash-head">
+            <div>
+              <h3>Tổng quan máy ảo</h3>
+              <p>Quản lý tập trung mọi điện thoại Android trên một màn hình</p>
+            </div>
+            <span class="dash-new">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+              Tạo máy mới
+            </span>
+          </div>
+
+          <div class="stats">
+            <div class="stat c-cyan">
+              <div class="s-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="7" y="2.5" width="10" height="19" rx="2.4"/></svg>TỔNG SỐ MÁY</div>
+              <div class="s-num">3</div><div class="s-sub">điện thoại Android</div>
+            </div>
+            <div class="stat c-mint">
+              <div class="s-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4.8v14.4L19 12Z"/></svg>ĐANG CHẠY</div>
+              <div class="s-num">2</div><div class="s-sub">sẵn sàng sử dụng</div>
+            </div>
+            <div class="stat c-amber">
+              <div class="s-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 5v14M16 5v14"/></svg>ĐÃ DỪNG</div>
+              <div class="s-num">1</div><div class="s-sub">chờ bật lại</div>
+            </div>
+            <div class="stat c-blue">
+              <div class="s-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8 4.5 5.6v5.6c0 4.7 3.2 8 7.5 9.9 4.3-1.9 7.5-5.2 7.5-9.9V5.6Z"/><path d="m8.8 12 2.2 2.2 4.2-4.4"/></svg>CHỐNG PHÁT HIỆN</div>
+              <div class="s-num">Bật</div><div class="s-sub">cơ chế chống phát hiện máy ảo</div>
+            </div>
+          </div>
+
+          <div class="dash-grid">
+            <div class="devices">
+              <div class="device">
+                <div class="device-top"><b>Máy 01</b><span class="pill on">Đang chạy</span></div>
+                <div class="phone p1">
+                  <div class="clock">09:41<span>ANDROID</span></div>
+                  <div class="apps">
+                    <i style="background:#38bdf8"></i><i style="background:#34d399"></i><i style="background:#fbbf24"></i><i style="background:#f472b6"></i>
+                    <i style="background:#a78bfa"></i><i style="background:#f87171"></i><i style="background:#2dd4bf"></i><i style="background:#e2e8f0"></i>
+                  </div>
+                </div>
+                <div class="device-spec"><span>RAM 4 GB</span><span>CPU 4 nhân</span><span>Proxy riêng</span></div>
+                <div class="device-actions"><span class="da-off">Tắt máy</span><span class="da-ghost">Chi tiết</span></div>
+              </div>
+              <div class="device">
+                <div class="device-top"><b>Máy 02</b><span class="pill on">Đang chạy</span></div>
+                <div class="phone p2">
+                  <div class="clock">09:41<span>ANDROID</span></div>
+                  <div class="apps">
+                    <i style="background:#fbbf24"></i><i style="background:#38bdf8"></i><i style="background:#f472b6"></i><i style="background:#34d399"></i>
+                    <i style="background:#e2e8f0"></i><i style="background:#2dd4bf"></i><i style="background:#a78bfa"></i><i style="background:#fb923c"></i>
+                  </div>
+                </div>
+                <div class="device-spec"><span>RAM 6 GB</span><span>CPU 4 nhân</span><span>GPS tùy chỉnh</span></div>
+                <div class="device-actions"><span class="da-off">Tắt máy</span><span class="da-ghost">Chi tiết</span></div>
+              </div>
+              <div class="device">
+                <div class="device-top"><b>Máy 03</b><span class="pill off">Đã dừng</span></div>
+                <div class="phone p3">
+                  <div class="clock">--:--<span>ĐÃ DỪNG</span></div>
+                  <div class="apps">
+                    <i style="background:#475569"></i><i style="background:#475569"></i><i style="background:#475569"></i><i style="background:#475569"></i>
+                    <i style="background:#334155"></i><i style="background:#334155"></i><i style="background:#334155"></i><i style="background:#334155"></i>
+                  </div>
+                </div>
+                <div class="device-spec"><span>RAM 4 GB</span><span>CPU 2 nhân</span><span>Snapshot</span></div>
+                <div class="device-actions"><span class="da-on">Bật máy</span><span class="da-ghost">Chi tiết</span></div>
+              </div>
+            </div>
+
+            <div class="detail">
+              <h4>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg>
+                Chi tiết Máy 01
+              </h4>
+              <div class="d-sub">Thông tin, cấu hình và trạng thái hiện tại</div>
+              <div class="d-row"><span>Trạng thái</span><b class="mint">Sẵn sàng</b></div>
+              <div class="d-row"><span>RAM / CPU</span><b>4 GB &middot; 4 nhân</b></div>
+              <div class="d-row"><span>Màn hình</span><b>1080 &times; 2400</b></div>
+              <div class="d-row"><span>Proxy</span><b>Riêng từng máy</b></div>
+              <div class="d-row"><span>GPS</span><b>Tọa độ tùy chỉnh</b></div>
+              <div class="d-row"><span>Danh tính</span><b>IMEI &middot; Android ID</b></div>
+              <div class="d-row"><span>Chống phát hiện</span><b class="mint">Đang bật</b></div>
+            </div>
+          </div>
+
+          <div class="dash-log">
+            <div><b>Nhật ký hệ thống</b></div>
+            <div>Máy 01 đã sẵn sàng <span class="ok">&middot; GPS đã áp tọa độ thật vào Android</span></div>
+            <div>Máy 02 đang chạy &middot; proxy riêng đã kết nối &middot; ảnh màn hình thật đã cập nhật</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="dash-caption">Hình minh họa giao diện bảng điều khiển MEV EMU</p>
+  </div>
+
+  <!-- 12 tính năng -->
+  <section id="tinh-nang">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>12 tính năng <span class="grad">trong một bảng điều khiển</span></h2>
+        <p>Từ tạo máy, cấu hình riêng cho từng điện thoại đến vận hành hàng loạt — mọi thao tác nằm gọn trong MEV EMU.</p>
+      </div>
+
+      <div class="features">
+        <article class="feature">
+          <span class="f-num">01</span>
+          <div class="f-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="7" y="2.5" width="10" height="19" rx="2.4"/><path d="M12 8v6M9 11h6"/></svg></div>
+          <h3>1. Tạo máy ảo</h3>
+          <p>Tạo điện thoại Android mới ngay trên PC với thông số tự chọn ngay từ đầu.</p>
+        </article>
+
+        <article class="feature">
+          <span class="f-num">02</span>
+          <div class="f-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h9M17.5 7H20M4 12h3.5M12 12h8M4 17h11M19.5 17H20"/><circle cx="15" cy="7" r="2.2"/><circle cx="9.5" cy="12" r="2.2"/><circle cx="17" cy="17" r="2.2"/></svg></div>
+          <h3>2. Đổi thông số máy</h3>
+          <p>Chỉnh RAM, CPU, độ phân giải màn hình và DPI theo đúng nhu cầu của từng máy.</p>
+        </article>
+
+        <article class="feature">
+          <span class="f-num">03</span>
+          <div class="f-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.7 3.9 5.7 3.9 9s-1.3 6.3-3.9 9c-2.6-2.7-3.9-5.7-3.9-9S9.4 5.7 12 3Z"/></svg></div>
+          <h3>3. Proxy riêng từng máy</h3>
+          <p>Cấu hình và kiểm tra proxy trực tiếp cho từng điện thoại, không dùng chung đường mạng.</p>
+        </article>
+
+        <article class="feature">
+          <span class="f-num">04</span>
+          <div class="f-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="8.5" cy="11" r="2.2"/><path d="M5.8 16.4c.6-1.4 1.5-2.1 2.7-2.1s2.1.7 2.7 2.1M14.5 9.5h4M14.5 13h4"/></svg></div>
+          <h3>4. Danh tính thiết bị</h3>
+          <p>Quản lý IMEI, Android ID và Serial riêng cho từng máy, tách bạch từng điện thoại.</p>
+        </article>
+
+        <article class="feature">
+          <span class="f-num">05</span>
+          <div class="f-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.5S5 15.8 5 10a7 7 0 1 1 14 0c0 5.8-7 11.5-7 11.5Z"/><circle cx="12" cy="10" r="2.6"/></svg></div>
+          <h3>5. GPS tùy chỉnh</h3>
+          <p>Đặt tọa độ vị trí theo ý muốn và áp trực tiếp vào Android bên trong máy.</p>
+        </article>
+
+        <article class="feature">
+          <span class="f-num">06</span>
+          <div class="f-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v8"/><path d="M6.3 6.5a8 8 0 1 0 11.4 0"/></svg></div>
+          <h3>6. Bật / tắt máy</h3>
+          <p>Điều khiển bật, tắt từng điện thoại ngay trong app, trạng thái cập nhật rõ ràng.</p>
+        </article>
+
+        <article class="feature">
+          <span class="f-num">07</span>
+          <div class="f-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="8.5" cy="10" r="1.6"/><path d="m5 17 4.5-4.5 3 3L16 12l3 3.5"/></svg></div>
+          <h3>7. Ảnh màn hình thật</h3>
+          <p>Xem ảnh màn hình thật của từng máy để biết trạng thái hiện tại mà không cần mở máy.</p>
+        </article>
+
+        <article class="feature">
+          <span class="f-num">08</span>
+          <div class="f-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5M8.5 11h5M11 8.5v5"/></svg></div>
+          <h3>8. Chi tiết máy ảo</h3>
+          <p>Xem thông tin, cấu hình và nhật ký riêng của từng máy trong một panel chi tiết.</p>
+        </article>
+
+        <article class="feature">
+          <span class="f-num">09</span>
+          <div class="f-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.2L9.4 3.8h5.2L16.3 6h1.2A2.5 2.5 0 0 1 20 8.5v8A2.5 2.5 0 0 1 17.5 19h-11A2.5 2.5 0 0 1 4 16.5Z"/><circle cx="12" cy="12.6" r="3.4"/></svg></div>
+          <h3>9. Snapshot</h3>
+          <p>Lưu lại trạng thái của máy để khôi phục nhanh khi cần quay về điểm đã lưu.</p>
+        </article>
+
+        <article class="feature">
+          <span class="f-num">10</span>
+          <div class="f-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v10"/><path d="m7.5 9 4.5 4.5L16.5 9"/><path d="M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13A1.5 1.5 0 0 0 20 19.5V17"/></svg></div>
+          <h3>10. Cài APK</h3>
+          <p>Triển khai ứng dụng APK vào điện thoại ảo trực tiếp từ bảng điều khiển.</p>
+        </article>
+
+        <article class="feature">
+          <span class="f-num">11</span>
+          <div class="f-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.8"/></svg></div>
+          <h3>11. Thao tác hàng loạt</h3>
+          <p>Quản lý và thao tác nhiều máy cùng lúc thay vì xử lý từng điện thoại một.</p>
+        </article>
+
+        <article class="feature">
+          <span class="f-num">12</span>
+          <div class="f-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="14.5" r="4.5"/><path d="m11.2 11.3 8-8M16.5 6l3 3M13.8 8.7l2.4 2.4"/></svg></div>
+          <h3>12. Nhật ký &amp; key kích hoạt</h3>
+          <p>Theo dõi nhật ký hoạt động hệ thống và cấp quyền sử dụng theo key kích hoạt.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Vận hành -->
+  <section id="van-hanh">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Vận hành gọn trong <span class="grad">ba bước</span></h2>
+        <p>Một quy trình rõ ràng từ lúc tạo máy đến khi đưa vào sử dụng hằng ngày.</p>
+      </div>
+      <div class="steps">
+        <article class="step">
+          <div class="st-num">1</div>
+          <h3>Tạo máy theo thông số riêng</h3>
+          <p>Chọn RAM, CPU, màn hình và DPI cho từng điện thoại Android ngay khi tạo máy mới.</p>
+        </article>
+        <article class="step">
+          <div class="st-num">2</div>
+          <h3>Cấu hình danh tính từng máy</h3>
+          <p>Gán proxy riêng, danh tính thiết bị và tọa độ GPS tùy chỉnh cho mỗi máy, kèm cơ chế chống phát hiện máy ảo.</p>
+        </article>
+        <article class="step">
+          <div class="st-num">3</div>
+          <h3>Vận hành và theo dõi tập trung</h3>
+          <p>Bật, tắt, cài APK, chụp Snapshot và thao tác hàng loạt — trạng thái từng máy hiện rõ trên bảng điều khiển.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tải về -->
+  <section id="tai-ve">
+    <div class="wrap">
+      <div class="download-box">
+        <span class="logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round"><rect x="7" y="2.5" width="10" height="19" rx="2.4"/><path d="M10.6 5.2h2.8"/><circle cx="12" cy="18.2" r=".4" fill="#fff"/></svg>
+        </span>
+        <h2>Tải MEV EMU về máy tính của bạn</h2>
+        <p>Bấm nút bên dưới để tải file cài đặt từ Google Drive. Sau khi cài đặt, kích hoạt bằng key để bắt đầu tạo điện thoại Android trên PC.</p>
+        <a class="btn btn-download" data-download href="#" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6.5 10.5 5.5 5.5 5.5-5.5"/><path d="M4 20h16"/></svg>
+          Tải về từ Google Drive
+        </a>
+        <div class="download-meta">
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M9 20.5h6M12 16.5v4"/></svg>Chạy trên PC</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8 4.5 5.6v5.6c0 4.7 3.2 8 7.5 9.9 4.3-1.9 7.5-5.2 7.5-9.9V5.6Z"/><path d="m8.8 12 2.2 2.2 4.2-4.4"/></svg>Chống phát hiện máy ảo</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="14.5" r="4.5"/><path d="m11.2 11.3 8-8M16.5 6l3 3"/></svg>Kích hoạt bằng key</span>
+        </div>
+        <p class="download-note">Cần key kích hoạt hoặc hỗ trợ cài đặt, vui lòng liên hệ Facebook ở chân trang.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <a class="logo" href="#" aria-label="MEV EMU">
+        <span class="logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round"><rect x="7" y="2.5" width="10" height="19" rx="2.4"/><path d="M10.6 5.2h2.8"/></svg>
+        </span>
+        <span class="logo-text"><b>MEV <em>EMU</em></b><span>Trình quản lý tạo điện thoại Android trên PC</span></span>
+      </a>
+      <div class="foot-contact">
+        <div class="fc-label">Liên hệ Facebook</div>
+        <div class="fc-name">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.2h2.42l.36-2.8H13.5V9.2c0-.81.23-1.36 1.4-1.36h1.5V5.34c-.26-.03-1.15-.11-2.18-.11-2.16 0-3.64 1.32-3.64 3.74V11H8.16v2.8h2.42V21Z"/></svg>
+          Hoàng Nguyễn
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>MEV EMU &middot; mev.ap.vn</span>
+      <span>Có cơ chế chống phát hiện máy ảo</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Gắn link tải (hằng số DOWNLOAD_URL ở đầu trang) vào mọi nút "Tải về".
+  document.querySelectorAll("[data-download]").forEach(function (el) {
+    el.href = DOWNLOAD_URL;
+  });
+</script>
+</body>
+</html>

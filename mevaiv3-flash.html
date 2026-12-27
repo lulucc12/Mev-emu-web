@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="description" content="mevaiv3-flash là mô hình AI riêng của MEV AI, cung cấp qua API tương thích chuẩn OpenAI để tích hợp vào ứng dụng, website và hệ thống tự động hóa." />
+<link rel="icon" href="data:," />
+<title>mevaiv3-flash — Model AI riêng của MEV AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+<style>
+:root{--bg:#040b1c;--panel:#0a1a3a;--line:rgba(96,165,250,.18);--ink:#eaf2ff;--muted:#9db4d8;--cyan:#22d3ee;--blue:#3b82f6;--mint:#34d399;--amber:#fbbf24;--radius:18px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(1100px 560px at 85% -120px,rgba(37,99,235,.34),transparent 62%),radial-gradient(800px 420px at 8% 220px,rgba(34,211,238,.14),transparent 60%),linear-gradient(180deg,#050e24 0%,var(--bg) 46%,#03081a 100%);color:var(--ink);line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:inherit}.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+header{position:sticky;top:0;z-index:50;background:rgba(4,11,28,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:20px;min-height:66px;flex-wrap:wrap;padding:8px 22px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:900;letter-spacing:.04em}
+.logo-mark{width:42px;height:42px;border-radius:12px;background:linear-gradient(145deg,#2563eb,#06b6d4);display:grid;place-items:center;color:#fff;flex:none}
+.logo-mark svg{width:22px;height:22px}
+.logo small{display:block;font-weight:600;color:var(--muted);letter-spacing:0;font-size:12px}
+nav.links{display:flex;gap:16px;flex-wrap:wrap;margin-left:auto}
+nav.links a{text-decoration:none;color:var(--muted);font-weight:600;font-size:15px}
+nav.links a:hover,nav.links a.active{color:var(--cyan)}
+main{padding:44px 0 70px}
+.hero{padding:36px 0 10px;text-align:left}
+.badge{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:5px 14px;font-size:13px;color:var(--cyan);font-weight:700}
+.badge .dot{width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 10px var(--mint)}
+h1{font-size:clamp(34px,6vw,58px);line-height:1.14;margin:18px 0 16px;font-weight:900}
+h2{font-size:clamp(24px,3.4vw,34px);margin:48px 0 12px;line-height:1.25}
+h3{font-size:19px;margin:0 0 8px}
+p,li{color:var(--muted)}strong{color:var(--ink)}
+.grad{background:linear-gradient(92deg,#60a5fa,#22d3ee 55%,#34d399);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:18px;max-width:860px}
+.intro{font-size:17px;max-width:920px}
+.btn{display:inline-block;background:linear-gradient(145deg,#2563eb,#06b6d4);color:#fff;text-decoration:none;font-weight:800;padding:13px 24px;border-radius:14px;margin:6px 10px 6px 0}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin:20px 0}
+.card{background:linear-gradient(180deg,rgba(13,33,73,.72),rgba(10,26,58,.72));border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.card .tag{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:2px 11px;font-size:12px;color:var(--cyan);font-weight:700;margin-bottom:12px}
+.card a.more{color:var(--cyan);font-weight:700;text-decoration:none}
+.card a.more:hover{text-decoration:underline}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0 4px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;color:var(--muted)}
+.chip b{color:var(--ink)}
+.panel{background:linear-gradient(180deg,rgba(13,33,73,.72),rgba(10,26,58,.72));border:1px solid var(--line);border-radius:var(--radius);padding:26px;margin:20px 0}
+footer{border-top:1px solid var(--line);padding:34px 0 44px;color:var(--muted)}
+footer .cols{display:flex;gap:34px;flex-wrap:wrap}footer a{color:var(--muted);text-decoration:none;display:block;margin:6px 0}footer a:hover{color:var(--cyan)}
+.small{font-size:14px}
+@media(max-width:640px){nav.links{margin-left:0;gap:12px}nav.links a{font-size:14px}main{padding:30px 0 54px}.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<a class="logo" href="/"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 3.5 20 12 5 20.5Z" fill="#fff" opacity=".92"/><circle cx="17.5" cy="5" r="2.2" fill="#fbbf24"/></svg></span><span>MEV AI<small>Hệ sinh thái của Hoàng Nguyễn</small></span></a>
+<nav class="links"><a href="/">Hệ sinh thái</a><a href="/ung-dung">Ứng dụng</a><a href="/mevaiv3-flash" class="active">mevaiv3-flash</a><a href="/media-mev">Media MEV</a><a href="/mev-emu">MEV EMU</a><a href="https://www.crisisshield.biz.vn" target="_blank" rel="noopener">Crisis Shield</a><a href="/lien-he">Liên hệ</a></nav>
+</div></header>
+<main><div class="wrap">
+
+<span class="badge"><span class="dot"></span>Model AI riêng · API tương thích OpenAI</span>
+<h1>mevaiv3-flash — <span class="grad">model AI riêng</span> của MEV AI</h1>
+<p class="lead"><strong>mevaiv3-flash</strong> là mô hình AI riêng trong hệ sinh thái MEV AI của Hoàng Nguyễn,
+được cung cấp qua API tương thích chuẩn OpenAI. Ứng dụng, website, chatbot và hệ thống tự động hóa đang dùng
+chuẩn OpenAI có thể tích hợp mevaiv3-flash mà không phải viết lại toàn bộ mã nguồn.</p>
+<div class="grid">
+<div class="card"><h3>Tích hợp chuẩn OpenAI</h3><p>Dán Base URL và API key vào ứng dụng hỗ trợ OpenAI-compatible
+như Chatbox, OpenClaw hoặc mã nguồn của chính bạn.</p></div>
+<div class="card"><h3>Tiếng Việt và công việc thật</h3><p>Hỏi đáp, viết nội dung, phân tích, hỗ trợ lập trình và
+xử lý công việc hằng ngày bằng tiếng Việt tự nhiên.</p></div>
+<div class="card"><h3>Đội ngũ AI Agent phía sau</h3><p>Không chỉ một model trả lời: mevaiv3-flash nằm trong hệ thống
+AI Agent chuyên môn hóa của MEV AI, có quy trình kiểm chứng trước khi trả kết quả.</p></div>
+</div>
+<div class="panel"><h2 style="margin-top:0">Nhận API key dùng thử</h2>
+<p>API key cấp theo từng người dùng để kiểm soát chất lượng và chống lạm dụng. Liên hệ
+<a href="https://zalo.me/0877852153" target="_blank" rel="noopener"><strong>Zalo 0877 852 153</strong></a>,
+<a href="https://facebook.com/hoangdvfb24" target="_blank" rel="noopener"><strong>Facebook Hoàng Nguyễn</strong></a> hoặc email
+<a href="mailto:contact@mevai.vn"><strong>contact@mevai.vn</strong></a>, nói rõ bạn định tích hợp vào ứng dụng nào để được cấp key
+và hướng dẫn cấu hình.</p></div>
+<p><a class="btn ghost" href="/">← Hệ sinh thái MEV AI</a><a class="btn ghost" href="/ung-dung">Ứng dụng</a></p>
+
+</div></main>
+<footer><div class="wrap cols">
+<div><a class="logo" href="/"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 3.5 20 12 5 20.5Z" fill="#fff" opacity=".92"/><circle cx="17.5" cy="5" r="2.2" fill="#fbbf24"/></svg></span><span>MEV AI<small>Một người, một hệ thống, nhiều sức mạnh</small></span></a>
+<p class="small">Hệ sinh thái công nghệ và truyền thông do Hoàng Nguyễn sáng lập.</p></div>
+<div><strong>Hệ sinh thái</strong><a href="/">Giới thiệu</a><a href="/mevaiv3-flash">Model mevaiv3-flash</a><a href="/ung-dung">Ứng dụng</a></div>
+<div><strong>Sản phẩm</strong><a href="/media-mev">Media MEV</a><a href="/mev-emu">MEV EMU</a><a href="https://www.crisisshield.biz.vn" target="_blank" rel="noopener">Crisis Shield</a></div>
+<div><strong>Liên hệ</strong><a href="https://facebook.com/hoangdvfb24" target="_blank" rel="noopener">Facebook Hoàng Nguyễn</a><a href="https://zalo.me/0877852153" target="_blank" rel="noopener">Zalo 0877 852 153</a><a href="mailto:contact@mevai.vn">contact@mevai.vn</a></div>
+</div></footer>
+</body>
+</html>

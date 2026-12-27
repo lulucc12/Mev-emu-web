@@ -1,14 +1,29 @@
-# MEV EMU — web giới thiệu (mev.ap.vn)
+# MEV AI — web hệ sinh thái (mev.ap.vn)
 
-Trang tĩnh một file `index.html`: giới thiệu 12 tính năng, nút **Tải về** trỏ Google Drive, liên hệ Facebook Hoàng Nguyễn. Không giá, không bán lẻ.
-Máy chủ key của app chạy riêng trên hosting cũ, không nằm trong kho này.
+Trang chủ `/` giới thiệu **hệ sinh thái MEV AI** của Hoàng Nguyễn: model AI riêng
+**mevaiv3-flash** (API tương thích OpenAI), Media MEV, MEV EMU, Crisis Shield,
+nội dung HOANGVPN và các ứng dụng tiện ích.
 
-## Trước khi đẩy lên
-- Thay `THAY_LINK_DRIVE_TAI_DAY` trong `index.html` bằng link Google Drive thật của file cài đặt (một chỗ duy nhất).
+Các trang phụ dành cho ứng dụng:
 
-## Đưa lên Vercel
-1. Đẩy thư mục này lên kho GitHub `mev-emu-web` (nhánh `main`).
-2. Vercel → Add New Project → Import kho `mev-emu-web` → Framework Preset: Other → Deploy (không cần lệnh build).
-3. Project → Settings → Domains → thêm `mev.ap.vn`.
-4. Vercel hiện bản ghi DNS cần tạo — chép đúng giá trị trên màn hình đó (mỗi project có thể khác nhau). Lưu ý `mev.ap.vn` là tên dưới đuôi `.ap.vn`, thường Vercel yêu cầu bản ghi CNAME cho host `mev`, không phải A record ở `@`.
-5. Tạo bản ghi đó ở nơi quản lý DNS của tên miền, chờ Vercel báo Valid Configuration, mở https://mev.ap.vn kiểm tra nút Tải về.
+- `/ung-dung` — danh sách ứng dụng trong hệ sinh thái
+- `/mevaiv3-flash` — model AI riêng, API tương thích OpenAI
+- `/media-mev` — ứng dụng trợ lý MEV AI (Android/Windows)
+- `/mev-emu` — trình quản lý tạo điện thoại Android trên PC
+- `/tinh-nang`, `/tai-ve`, `/gia-key`, `/huong-dan`, `/hoi-dap`, `/lien-he`,
+  `/dieu-khoan`, `/quyen-rieng-tu`, `/phien-ban` — trang phụ của MEV EMU
+
+## Dựng lại trang
+
+```bash
+python3 build_ecosystem.py   # trang chủ + trang ứng dụng + sitemap
+python3 build_pages.py       # các trang phụ MEV EMU
+```
+
+Máy chủ key của app MEV EMU chạy riêng trên hosting cũ, không nằm trong kho này.
+`version.json` là file app MEV EMU kiểm tra cập nhật — không đổi tên/xóa.
+
+## Đưa lên
+
+Đẩy thư mục này lên kho GitHub `lulucc12/Mev-emu-web` (nhánh `main`); Cloudflare
+dự án `mev-emu-web` tự deploy, route `mev.ap.vn/*` trỏ vào dự án.

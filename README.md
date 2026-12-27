@@ -1,6 +1,6 @@
 # MEV AI — web hệ sinh thái (mev.ap.vn)
 
-Trang chủ `/` giới thiệu **hệ sinh thái MEV AI** của Hoàng Nguyễn: model AI riêng
+Trang chủ `/` giới thiệu **hệ sinh thái MEV AI**: model AI riêng
 **mevaiv3-flash** (API tương thích OpenAI), Media MEV, MEV EMU, Crisis Shield,
 nội dung HOANGVPN và các ứng dụng tiện ích.
 

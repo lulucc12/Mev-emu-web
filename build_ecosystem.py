@@ -85,7 +85,7 @@ def shell(slug, title, desc, body):
 </head>
 <body>
 <header><div class="wrap nav">
-<a class="logo" href="/"><span class="logo-mark">{LOGO_SVG}</span><span>MEV AI<small>Hệ sinh thái của Hoàng Nguyễn</small></span></a>
+<a class="logo" href="/"><span class="logo-mark">{LOGO_SVG}</span><span>MEV AI<small>Hệ sinh thái công nghệ và truyền thông</small></span></a>
 <nav class="links">{links}</nav>
 </div></header>
 <main><div class="wrap">
@@ -93,7 +93,7 @@ def shell(slug, title, desc, body):
 </div></main>
 <footer><div class="wrap cols">
 <div><a class="logo" href="/"><span class="logo-mark">{LOGO_SVG}</span><span>MEV AI<small>Một người, một hệ thống, nhiều sức mạnh</small></span></a>
-<p class="small">Hệ sinh thái công nghệ và truyền thông do Hoàng Nguyễn sáng lập.</p></div>
+<p class="small">Hệ sinh thái công nghệ và truyền thông MEV AI.</p></div>
 <div><strong>Hệ sinh thái</strong><a href="/">Giới thiệu</a><a href="/mevaiv3-flash">Model mevaiv3-flash</a><a href="/ung-dung">Ứng dụng</a></div>
 <div><strong>Sản phẩm</strong><a href="/media-mev">Media MEV</a><a href="/mev-emu">MEV EMU</a><a href="https://www.crisisshield.biz.vn" target="_blank" rel="noopener">Crisis Shield</a></div>
 <div><strong>Liên hệ</strong><a href="{FB}" target="_blank" rel="noopener">Facebook Hoàng Nguyễn</a><a href="{ZALO}" target="_blank" rel="noopener">Zalo 0877 852 153</a><a href="mailto:{EMAIL}">{EMAIL}</a></div>
@@ -134,8 +134,8 @@ thương hiệu <strong>HOANGVPN</strong>, ứng dụng <strong>Media MEV</stron
 Android <strong>MEV EMU</strong>, nền tảng bảo vệ danh tiếng và xử lý khủng hoảng truyền thông
 <strong>Crisis Shield</strong>, cùng nhiều công cụ tiện ích phục vụ cá nhân, nhà sáng tạo nội dung và doanh nghiệp."""
 
-write("index", "MEV AI — Hệ sinh thái công nghệ và truyền thông của Hoàng Nguyễn",
-      "MEV AI là hệ sinh thái công nghệ và truyền thông của Hoàng Nguyễn: model AI riêng mevaiv3-flash qua API tương thích OpenAI, ứng dụng Media MEV, giả lập Android MEV EMU, Crisis Shield và nội dung HOANGVPN.",
+write("index", "MEV AI — Hệ sinh thái công nghệ và truyền thông",
+      "MEV AI là hệ sinh thái công nghệ và truyền thông: model AI riêng mevaiv3-flash qua API tương thích OpenAI, ứng dụng Media MEV, giả lập Android MEV EMU, Crisis Shield và nội dung HOANGVPN.",
 f"""
 <section class="hero">
 <span class="badge"><span class="dot"></span>MEV AI · mev.ap.vn</span>
@@ -241,7 +241,7 @@ hoặc <a href="{FB}" target="_blank" rel="noopener"><strong>Facebook Hoàng Ngu
 """)
 
 write("media-mev", "Media MEV — Ứng dụng trợ lý MEV AI",
-      "Media MEV là ứng dụng tích hợp trợ lý MEV AI trên Android và Windows, thuộc hệ sinh thái MEV AI của Hoàng Nguyễn.",
+      "Media MEV là ứng dụng tích hợp trợ lý MEV AI trên Android và Windows, thuộc hệ sinh thái MEV AI.",
 f"""
 <span class="badge"><span class="dot"></span>Ứng dụng · Android và Windows</span>
 <h1>Media MEV — <span class="grad">trợ lý MEV AI</span> trong túi bạn</h1>
@@ -268,7 +268,7 @@ write("mevaiv3-flash", "mevaiv3-flash — Model AI riêng của MEV AI",
 f"""
 <span class="badge"><span class="dot"></span>Model AI riêng · API tương thích OpenAI</span>
 <h1>mevaiv3-flash — <span class="grad">model AI riêng</span> của MEV AI</h1>
-<p class="lead"><strong>mevaiv3-flash</strong> là mô hình AI riêng trong hệ sinh thái MEV AI của Hoàng Nguyễn,
+<p class="lead"><strong>mevaiv3-flash</strong> là mô hình AI riêng trong hệ sinh thái MEV AI,
 được cung cấp qua API tương thích chuẩn OpenAI. Ứng dụng, website, chatbot và hệ thống tự động hóa đang dùng
 chuẩn OpenAI có thể tích hợp mevaiv3-flash mà không phải viết lại toàn bộ mã nguồn.</p>
 <div class="grid">
